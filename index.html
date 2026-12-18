@@ -24,6 +24,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--Ambar);outline-offs
 .Cabecera h1{font-size:clamp(40px,11vw,68px);line-height:.95;font-weight:700}
 .Cabecera .Version{color:#B7C7C1;margin-top:6px;font-size:18px}
 .Precio{display:inline-block;margin-top:18px;background:var(--Ambar);color:var(--Tinta);font-weight:700;font-size:clamp(38px,10vw,56px);line-height:1;padding:10px 26px 10px 16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+.Rebaja{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.Etiqueta_Rebaja{background:#D93025;color:#fff;font-weight:600;font-size:15px;letter-spacing:.04em;padding:4px 10px;border-radius:4px}
+.Precio_Antes{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;color:#B7C7C1;text-decoration-thickness:3px}
+.Rebaja + .Precio{margin-top:8px}
+.Seguro{background:var(--Blanco);border:1px solid var(--Linea);border-top:5px solid var(--Ambar);padding:16px}
+.Seguro_Sub{color:var(--Gris);margin-bottom:14px}
+.Cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+.Cifras div{background:var(--Fondo);padding:10px 12px;border-radius:6px}
+.Cifras small{display:block;color:var(--Gris);font-size:14px}
+.Cifras b{font-size:19px;font-weight:600}
+.Piezas{margin-top:14px;border-top:1px solid var(--Linea);padding-top:6px}
+.Piezas summary{cursor:pointer;font-weight:600;color:var(--Verde);min-height:44px;display:flex;align-items:center}
+.Piezas p{margin:8px 0;font-size:15px}
+@media(min-width:700px){.Cifras{grid-template-columns:repeat(3,1fr)}}
 .Resumen{display:grid;grid-template-columns:repeat(2,1fr);background:var(--Blanco);border-bottom:1px solid var(--Linea)}
 .Resumen div{padding:14px 18px;border-right:1px solid var(--Linea);border-bottom:1px solid var(--Linea)}
 .Resumen div:nth-child(2n){border-right:0}
@@ -85,6 +99,7 @@ const Datos_Vehiculo = {
   Modelo: "Ibiza",
   Version: "1.2 Reference Tech, 3 puertas",
   Precio: 5700,
+  Precio_Anterior: 6200,
   Anio: 2013,
   Km: 178097,
   Combustible: "Gasolina",
@@ -99,9 +114,9 @@ const Datos_Vehiculo = {
 
   Fotos: [
     { Archivo: "fotos/01.jpg", Texto: "Frontal" },
-    { Archivo: "fotos/02.jpg", Texto: "Trasero y Lateral Derecho" },
-    { Archivo: "fotos/03.jpg", Texto: "Interior" },
-    { Archivo: "fotos/04.jpg", Texto: "Salpicadero" },
+    { Archivo: "fotos/02.jpg", Texto: "Lateral izquierdo" },
+    { Archivo: "fotos/03.jpg", Texto: "Trasera" },
+    { Archivo: "fotos/04.jpg", Texto: "Lateral derecho" }
   ],
 
   Ficha_Extra: [
@@ -149,12 +164,43 @@ const Datos_Vehiculo = {
     "Matriculado y con última matriculación en España"
   ],
 
-  Descripcion: "SEAT Ibiza 1.2 Reference Tech de 3 puertas, con motor de gasolina de 70 CV y cambio manual de 5 velocidades.\n\nPrimera matriculación en diciembre de 2013 y 178.097 km. Color blanco y tapicería de tela, ambos originales. Sin daños previos ni accidentes. Tres propietarios, incluidos profesionales, y dos llaves.\n\nITV en vigor hasta julio de 2027. Se puede ver y probar en Cartagena; llama o escribe por WhatsApp para concertar cita."
+  Seguro_Averias: {
+    Titulo: "Seguro de averías opcional",
+    Subtitulo: "Garantía mecánica Global Exclusive 2. Contratación opcional; pregunta por el precio al contactar.",
+    Cifras: [
+      ["Garantía", "1 año"],
+      ["Antigüedad del vehículo", "Sin límite de años"],
+      ["Kilometraje", "Sin límite de km"],
+      ["Potencia", "Hasta 350 CV"],
+      ["Límite por avería", "2.500 €"],
+      ["Límite del contrato", "6.000 €"]
+    ],
+    Notas: [
+      "Riesgos nominados: solo cubre las piezas de la lista de abajo.",
+      "Incluye una carencia de 1.000 km.",
+      "Contratación y condiciones según el contrato de la aseguradora."
+    ],
+    Piezas: [
+      ["Motor", "árbol de levas, bielas, bloque, bomba de aceite, bulones, camisas de pistón, cigüeñal, cilindros, culata, junta de culata, pistones, segmentos, válvulas de admisión y escape."],
+      ["Caja de cambios (automática o manual)", "árboles, convertidor de par, distribuidor del cambio (automático), ejes, engranajes y piñones, horquillas, primario y tren fijo, sincronizadores, bloque de válvulas."],
+      ["Diferencial", "corona, piñón de ataque, planetario, satélites."],
+      ["Sistema de dirección", "bomba de aceite, caja de dirección, cremallera."],
+      ["Embrague", "bomba, bombines, eje, horquilla, plato de presión, rodamiento."],
+      ["Frenos", "ABS (exclusivamente la centralita), bomba de freno, bomba de vacío, bombines, cilindro maestro, servofreno."],
+      ["Aire acondicionado", "compresor, condensador, evaporador, módulo de mando electrónico."],
+      ["Circuito de refrigeración", "bomba de agua, motoventilador y centrífugo (viscoso), electroventilador, ventilador centrífugo, radiador, radiador enfriador de aceite, termostato."],
+      ["Circuito de alimentación", "aforador de combustible, bomba de combustible, bomba inyectora, intercooler, regulador de presión de carburante, inyectores (solo se garantiza la reparación; queda excluida la limpieza o la sustitución), turbocompresor, caja de mariposas del sistema de alimentación (excluidas las mariposas del colector, la caja de mariposas del colector y el actuador de mariposas)."],
+      ["Sistema eléctrico", "bobina de encendido, bote de intermitencias, centralita de cierre centralizado, dosificador/calculador de inyección, alternador, módulo de encendido, motor de arranque, motor de calefacción, motor de elevalunas, motor lavaparabrisas, motor limpiaparabrisas de luneta, motor de ventilación, motores del cierre centralizado."],
+      ["Suspensión", "barra estabilizadora, barras de torsión, rótulas."]
+    ]
+  },
+
+  Descripcion: "SEAT Ibiza 1.2 Reference Tech de 3 puertas, con motor de gasolina de 70 CV y cambio manual de 5 velocidades.\n\nPrimera matriculación en diciembre de 2013 y 178.097 km. Color blanco y tapicería de tela, ambos originales. Sin daños previos ni accidentes. Dos llaves.\n\nITV en vigor hasta julio de 2027. Se puede ver y probar en Cartagena; llama o escribe por WhatsApp para concertar cita."
 };
 /* ===================== FIN DE LOS DATOS ===================== */
 
 const D = Datos_Vehiculo;
-const Formato_Numero = (Valor) => Number(Valor).toLocaleString("es-ES");
+const Formato_Numero = (Valor) => String(Valor).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const Lista_Visible = D.Fotos;
 
 function Crear_Lista(Lista) {
@@ -188,6 +234,7 @@ Html += `
 <header class="Cabecera"><div class="Contenedor">
   <h1>${D.Marca} ${D.Modelo}</h1>
   <p class="Version">${D.Version}</p>
+  ${D.Precio_Anterior ? `<div class="Rebaja"><span class="Etiqueta_Rebaja">REBAJADO ${Formato_Numero(D.Precio_Anterior - D.Precio)} €</span><s class="Precio_Antes">${Formato_Numero(D.Precio_Anterior)} €</s></div>` : ""}
   <div class="Precio">${Formato_Numero(D.Precio)} €</div>
 </div></header>
 <div class="Resumen">
@@ -213,6 +260,15 @@ if (D.Estado) Html += `<section><h2>Estado general</h2><p class="Texto">${D.Esta
 if (D.Mantenimiento.length) Html += `<section><h2>Historial de mantenimiento</h2>${Crear_Lista(D.Mantenimiento)}</section>`;
 if (D.Itv_Documentacion.length) Html += `<section><h2>ITV y documentación</h2>${Crear_Lista(D.Itv_Documentacion)}</section>`;
 if (D.Descripcion) Html += `<section><h2>Descripción</h2><p class="Texto">${D.Descripcion}</p></section>`;
+const Datos_Seguro = D.Seguro_Averias;
+if (Datos_Seguro) {
+  Html += `<section><h2>${Datos_Seguro.Titulo}</h2><div class="Seguro">
+    <p class="Seguro_Sub">${Datos_Seguro.Subtitulo}</p>
+    <div class="Cifras">${Datos_Seguro.Cifras.map(Cifra => `<div><small>${Cifra[0]}</small><b>${Cifra[1]}</b></div>`).join("")}</div>
+    ${Crear_Lista(Datos_Seguro.Notas)}
+    <details class="Piezas"><summary>Ver piezas incluidas</summary>${Datos_Seguro.Piezas.map(Pieza => `<p><b>${Pieza[0]}:</b> ${Pieza[1]}</p>`).join("")}</details>
+  </div></section>`;
+}
 Html += `<section><h2>Dónde verlo</h2><p>${D.Localizacion}</p>
   <iframe class="Mapa" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
    src="https://www.google.com/maps?q=${Mapa_Consulta}&output=embed"></iframe></section>
